@@ -1,14 +1,21 @@
-# key
+<p align="center">
+  <img src="docs/icon.png" width="120" alt="key icon">
+</p>
 
-Access your KeePass database without leaving the keyboard.
+<h1 align="center">key</h1>
 
-Press one shortcut to search entries, copy a password, and paste it where you are typing.
+<p align="center">
+  Access your KeePass database without leaving the keyboard.<br>
+  Press one shortcut to search entries, copy a password, and paste it where you are typing.
+</p>
 
-[![release v1.3.0](https://img.shields.io/badge/release-v1.3.0-blue)](https://crates.io/crates/key)
-![macOS, Windows, Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)
-![KDBX 4.1](https://img.shields.io/badge/KDBX-4.1-orange)
-![no telemetry](https://img.shields.io/badge/telemetry-none-green)
-[![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+<p align="center">
+  <a href="https://crates.io/crates/key"><img src="https://img.shields.io/badge/release-v1.3.0-blue" alt="release v1.3.0"></a>
+  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue" alt="macOS, Windows, Linux">
+  <img src="https://img.shields.io/badge/KDBX-4.1-orange" alt="KDBX 4.1">
+  <img src="https://img.shields.io/badge/telemetry-none-green" alt="no telemetry">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT"></a>
+</p>
 
 ![key in Raycast](docs/raycast-screenshot.png)
 
