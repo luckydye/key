@@ -1,64 +1,79 @@
 # key
 
-Interface to a local or remote keepass database for encrypted key value storage.
+Access your KeePass database without leaving the keyboard.
 
-Supported targets:
-- mac ✅
-- windows ✅
-- linux ✅
-- wasm ✅
-- android [ ]
-- ios [ ]
-- browser [ ]
+Press one shortcut to search entries, copy a password, and paste it where you are typing.
 
-## Installation
+[![release v1.3.0](https://img.shields.io/badge/release-v1.3.0-blue)](https://crates.io/crates/key)
+![macOS, Windows, Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)
+![KDBX 4.1](https://img.shields.io/badge/KDBX-4.1-orange)
+![no telemetry](https://img.shields.io/badge/telemetry-none-green)
+[![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Install using cargo
+![key in Raycast](docs/raycast-screenshot.png)
+
+`key` is a CLI and a set of clients for a standard KeePass KDBX 4.1 database. It opens the file from disk (`file://`) or from S3-compatible storage (`s3://`), and unlocks it with a password, a keyfile, or both. It comes with a CLI, a Raycast extension, and a desktop app in progress.
+
+## Features
+
+- **Standard KeePass files.** KDBX 4.1 with entries, groups, custom fields, and password or keyfile unlock.
+- **Local or S3 storage.** Read and write `file://` paths or `s3://` objects. S3 reads fall back to a local cache when the network is unavailable.
+- **Passwords and OTP.** Generate passwords with `key gen`, and read TOTP codes from an entry's `otp` field.
+- **Keyboard-first CLI.** `get`, `set`, `list`, `find`, `rotate`, `delete`, and `rename`, with clipboard copy and JSON output.
+- **Raycast extension.** Search entries, copy or paste passwords, and generate OTP codes.
+- **Desktop app.** A library of databases, an entry browser, and per-database settings. Unfinished and not released.
+
+## Install
+
+### CLI
+
 ```sh
 cargo install key
 ```
 
-## Command Line Utility
+Runs on macOS, Linux, and Windows with a Rust toolchain.
 
-```
-Cli to a local or remote keepass database
+### Raycast
 
-Usage: key [OPTIONS] [COMMAND]
+The extension is not in the Raycast store yet. Build it from source:
 
-Commands:
-  otp     Generate a One time password
-  gen     Generate a new password
-  create  Create a new database
-  list    List all entries of the database
-  get     Get a specific entry from the database
-  set     Set the value of a specific entry in the database
-  delete  Delete a specific entry from the database
-  rename  Rename a specific entry in the database
-  find    Chooser terminal ui
-  help    Print this message or the help of the given subcommand(s)
-
-Options:
-  -k, --keyfile <KEYFILE>              Path to the keyfile [env: KEY_KEYFILE]
-      --kdbx <KDBX>                    Url to the keepass database file (supports file:// and s3:// schemas) [env: KEY_DATABASE_URL]
-  -p, --password <PASSWORD>            Database password [env: KEY_PASSWORD]
-      --s3-access-key <S3_ACCESS_KEY>  S3 access key [env: KEY_S3_ACCESS_KEY]
-      --s3-secret-key <S3_SECRET_KEY>  S3 secret key [env: KEY_S3_SECRET_KEY]
-  -h, --help                           Print help
-  -V, --version                        Print version
+```sh
+cd key-raycast
+bun install
+bun run dev
 ```
 
-## Raycast extension
+Set the `key` binary path, database URL, and password in the command preferences. Keyfile and S3 credentials are optional.
 
-![./docs/raycast-screenshot.png](./docs/raycast-screenshot.png)
+### Desktop app
 
-## Desktop App
+Unfinished. Run it from source:
 
-N/A
+```sh
+cargo run -p key-gpui
+```
 
-## Mobile App
+## Shortcuts
 
-N/A
+| Action | Shortcut |
+| --- | --- |
+| Copy password | `Ctrl+C` |
+| Paste password | `Ctrl+P` |
+| Copy one-time password | `Ctrl+O` |
+| Entry details | `Ctrl+E` |
+| New entry | `Ctrl+N` |
 
-## Web
+## Platform support
 
-N/A
+| Surface | macOS | Windows | Linux |
+| --- | --- | --- | --- |
+| CLI | ✅ | ✅ | ✅ |
+| Raycast | ✅ | ✅ | No |
+
+The desktop app is unfinished and not supported on any platform yet. The Rust library also builds for `wasm32`.
+
+## Docs
+
+- [CLI reference](docs/cli.md)
+- [Raycast extension](key-raycast/README.md)
+- [License](LICENSE)

@@ -406,48 +406,55 @@ async fn main() -> Result<()> {
   env_logger::init();
 
   let cli = Cli::parse();
-  let options = options_from_cli(&cli)?;
 
   match &cli.command {
-    Some(Commands::Create { path }) => command_create(path).await,
-    Some(Commands::List { output }) => {
-      command_list(&options, output.as_deref().unwrap_or("text")).await
-    }
-    Some(Commands::Get {
-      name,
-      field,
-      clipboard,
-    }) => command_get(&options, name, field, clipboard).await,
-    Some(Commands::Find {
-      clipboard,
-      field,
-      otp,
-    }) => command_find(&options, field, clipboard, otp).await,
-    Some(Commands::Rotate {
-      length,
-      field,
-      clipboard,
-    }) => command_rotate(&options, length, field, clipboard).await,
-    Some(Commands::OTP {
-      name,
-      field,
-      clipboard,
-    }) => command_otp(&options, name, field, clipboard).await,
-    Some(Commands::Set { name, value, field }) => {
-      command_set(&options, name, value, field).await
-    }
-    Some(Commands::Delete { name }) => command_delete(&options, name).await,
-    Some(Commands::Rename { name, new_name }) => {
-      command_rename(&options, name, new_name).await
-    }
-    Some(Commands::Gen { length }) => {
-      println!("{}", generate_password(length));
-      Ok(())
-    }
     None => {
       Cli::command().print_help()?;
       println!("No command provided.");
       Ok(())
+    }
+    Some(Commands::Create { path }) => command_create(path).await,
+    Some(Commands::Gen { length }) => {
+      println!("{}", generate_password(length));
+      Ok(())
+    }
+    Some(command) => {
+      let options = options_from_cli(&cli)?;
+      match command {
+        Commands::List { output } => {
+          command_list(&options, output.as_deref().unwrap_or("text")).await
+        }
+        Commands::Get {
+          name,
+          field,
+          clipboard,
+        } => command_get(&options, name, field, clipboard).await,
+        Commands::Find {
+          clipboard,
+          field,
+          otp,
+        } => command_find(&options, field, clipboard, otp).await,
+        Commands::Rotate {
+          length,
+          field,
+          clipboard,
+        } => command_rotate(&options, length, field, clipboard).await,
+        Commands::OTP {
+          name,
+          field,
+          clipboard,
+        } => command_otp(&options, name, field, clipboard).await,
+        Commands::Set { name, value, field } => {
+          command_set(&options, name, value, field).await
+        }
+        Commands::Delete { name } => command_delete(&options, name).await,
+        Commands::Rename { name, new_name } => {
+          command_rename(&options, name, new_name).await
+        }
+        Commands::Create { .. } | Commands::Gen { .. } => {
+          unreachable!("commands without a database are handled above")
+        }
+      }
     }
   }
 }
